@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario de Contacto con QR</title>
+
+    <!-- Librería para generar códigos QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f2f2f2;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            width: 420px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 6px;
+        }
+        button {
+            background: #0077cc;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #qrcode {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Formulario de Contacto</h2>
+
+    <form id="formContacto">
+        <label>Nombre Completo</label>
+        <input type="text" id="nombre" required>
+
+        <label>Teléfono</label>
+        <input type="tel" id="telefono" required>
+
+        <label>Correo Electrónico</label>
+        <input type="email" id="correo">
+
+        <label>Dirección</label>
+        <input type="text" id="direccion">
+
+        <button type="submit">Generar Código QR</button>
+    </form>
+
+    <!-- Aquí se mostrará el QR -->
+    <div id="qrcode"></div>
+</div>
+
+<script>
+document.getElementById("formContacto").addEventListener("submit", function(e){
+    e.preventDefault(); // evita recargar la página
+
+    let nombre = document.getElementById("nombre").value;
+    let telefono = document.getElementById("telefono").value;
+    let correo = document.getElementById("correo").value;
+    let direccion = document.getElementById("direccion").value;
+
+    // Construcción del formato vCard (el que reconocen los teléfonos)
+    let vcard =
+`BEGIN:VCARD
+VERSION:3.0
+FN:${nombre}
+TEL;TYPE=CELL:${telefono}
+EMAIL:${correo}
+ADR;TYPE=HOME:;;${direccion}
+END:VCARD`;
+
+    // Limpia QR previo
+    document.getElementById("qrcode").innerHTML = "";
+
+    // Genera el código QR
+    new QRCode(document.getElementById("qrcode"), {
+        text: vcard,
+        width: 220,
+        height: 220
+    });
+});
+</script>
+
+</body>
+</html>
